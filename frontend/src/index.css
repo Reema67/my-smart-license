@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --main-green: #004d26; }
+
+html, body, #root { height: 100%; background: #f4f7fa; }
+.top-brand { position: fixed; top: 12px; right: 20px; display:flex; align-items:center; gap:8px; z-index:50; }
+.brand-name { color: var(--main-green); font-weight:700; }

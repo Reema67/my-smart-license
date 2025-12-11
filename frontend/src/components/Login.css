@@ -1,0 +1,171 @@
+/* --- حاويات أساسية --- */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: inherit;
+}
+
+.card-container {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 420px;
+  height: 520px;
+}
+
+/* --- آلية القلب --- */
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* --- تصميم صندوق التسجيل الداخلي --- */
+.login-box {
+  padding: 50px;
+  width: 100%;
+  text-align: inherit;
+}
+
+.login-box h2 {
+  font-size: 24px;
+  margin: 0 0 5px 0;
+  font-weight: 700;
+}
+
+.login-box p {
+  opacity: 0.8;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* (استخدمنا flex لضمان الترتيب العمودي) */
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; 
+}
+
+.login-box input {
+  padding: 14px 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- ⬇️⬇️ هذا هو التعديل الرئيسي ⬇️⬇️ --- */
+.login-box button[type="submit"] {
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  
+  /* تم حذف gap من الفورم اللي فوق ما ضبطت، 
+    لذلك نستخدم margin-top هنا مع !important لضمان التنفيذ 
+  */
+  margin-top: 15px !important; 
+}
+/* --- ⬆️⬆️ نهاية التعديل ⬆️⬆️ --- */
+
+
+.login-box .error-msg {
+  margin-top: 20px;
+  opacity: 0.9;
+  text-align: center;
+  font-size: 14px;
+}
+
+.login-box .switch-link {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.login-box .switch-link button {
+  font-weight: bold;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+/* --- تصميم الواجهة الإنجليزية --- */
+.card-front {
+  background: #004d26;
+  color: #ffffff;
+  text-align: left;
+}
+
+.card-front input {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: #003E20;
+  color: white;
+}
+
+.card-front button[type="submit"] {
+  background: #ffffff;
+  color: #004d26;
+}
+
+.card-front .switch-link button {
+  color: #ffffff;
+}
+
+/* --- تصميم الواجهة العربية --- */
+.card-back {
+  background: #ffffff;
+  color: #004d26;
+  text-align: right;
+}
+
+.card-back input {
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+  color: black;
+}
+
+.card-back button[type="submit"] {
+  background: #004d26;
+  color: #ffffff;
+}
+
+.card-back .switch-link button {
+  color: #004d26;
+}

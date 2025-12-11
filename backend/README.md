@@ -1,0 +1,1 @@
+Backend (Express + SQLite)\n\nHow to run:\n1. cd backend\n2. npm install\n3. npm run dev  (requires nodemon) or npm start\n\nDefault JWT secret is in server.js for demo. In production set JWT_SECRET env var.
