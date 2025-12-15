@@ -21,14 +21,14 @@ export default function App(){
   const [stage, setStage] = useState('splash')
   const [token, setToken] = useState(localStorage.getItem('token') || null)
   const [user, setUser] = useState(null)
-
-  useEffect(()=>{
+//الرابط الجديد
+ useEffect(()=>{
     if (token) { 
-      axios.get('http://localhost:4000/api/me', { headers: { Authorization: 'Bearer ' + token } })
+      axios.get('https://my-smart-license.onrender.com/api/me', { headers: { Authorization: 'Bearer ' + token } })
         .then(r=>{ setUser(r.data.user); setStage('home') })
         .catch(()=>{ setToken(null); localStorage.removeItem('token'); setStage('login') })
     } 
-  }, [token]) 
+  }, [token])
 
   const onLogin = (token, user) => {
     setToken(token); localStorage.setItem('token', token); setUser(user); setStage('home')

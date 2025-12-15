@@ -37,8 +37,8 @@ export default function Login({onLogin}) {
     setMsg('');
     const endpoint = isRegister ? '/api/register' : '/api/login';
     try {
-      // ✅✅✅ تم التعديل هنا: وضعنا رقم الـ IP الخاص بك بدلاً من localhost ✅✅✅
-      const res = await axios.post('http://192.168.8.159:4000' + endpoint, { username, password });
+      // الرابط الجديد 
+      const res = await axios.post('https://my-smart-license.onrender.com' + endpoint, { username, password });
       
       if (res.data.success) {
         onLogin(res.data.token, res.data.user);

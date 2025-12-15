@@ -129,16 +129,20 @@ export default function Home({ token, onLogout, user }) {
     return () => { document.body.style.backgroundColor = LIGHT_BACKGROUND; }
   }, [token, isRTL, pageBgColor, isAdmin]); 
 
-  // ✅ تم التعديل هنا: استبدال localhost برقم الـ IP حقك
-  const fetchLicenses = async () => { setLoading(true); setError(''); try { const response = await axios.get('http://192.168.8.159:4000/api/licenses', { headers: { Authorization: `Bearer ${token}` } }); if (response.data.success) { setLicenses(response.data.items || []); } else { setError(t('Failed to fetch requests.')); } } catch (err) { setError(t('An error occurred')); if (err.response && (err.response.status === 401 || err.response.status === 403)) { onLogout(); } } finally { setLoading(false); } };
+  // الرابط الجديد
+  const fetchLicenses = async () => { setLoading(true); setError(''); try { const response = await axios.get('https://my-smart-license.onrender.com/api/licenses', { headers: { Authorization: `Bearer ${token}` } }); if (response.data.success) { setLicenses(response.data.items || []); } else { setError(t('Failed to fetch requests.')); } } catch (err) { setError(t('An error occurred')); if (err.response && (err.response.status === 401 || err.response.status === 403)) { onLogout(); } } finally { setLoading(false); } };
   
-  // ✅ تم التعديل هنا أيضاً: استبدال localhost برقم الـ IP حقك
+  //  الرابط الجديد
   const submit = async (e) => { e.preventDefault(); if (!/^\d{10}$/.test(form.national_id)) { setMsg(t('رقم الهوية يجب أن يتكون من 10 أرقام فقط')); return; } if (form.name.length < 3) { setMsg(t('اسم النشاط قصير جداً')); return; } setMsg(t('Request being sent...')); let licenseType = 'General Business License'; if (form.activity.toLowerCase().includes('restaurant') || form.activity.toLowerCase().includes('cafe') || form.activity.includes('مطعم') || form.activity.includes('مقهى')) { licenseType = 'Commercial License'; } else if (form.activity.toLowerCase().includes('food truck') || form.activity.includes('عربة')) { licenseType = 'Mobile Vendor License'; } const fd = new FormData(); fd.append('name', form.name); fd.append('national_id', form.national_id); fd.append('activity', form.activity); fd.append('location', form.location); fd.append('license_type', licenseType); 
 
-  try { const res = await axios.post('http://192.168.8.159:4000/api/licenses', fd, { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' } }); if (res.data.success) { setMsg(`${t('Request created')} ${t(licenseType)}, ${t('Request number')}: ${res.data.id}`); setForm({ name:'', national_id:'', activity:'', location:''}); fetchLicenses(); setActiveView('list'); } else { setMsg(t('Request error') + ': ' + (res.data.error || 'Unknown error')); } } catch (err) { setMsg(t('Request error')); if (err.response && (err.response.status === 401 || err.response.status === 403)) { onLogout(); } } };
+  try { const res = await axios.post('https://my-smart-license.onrender.com/api/licenses', fd, { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' } }); if (res.data.success) { setMsg(`${t('Request created')} ${t(licenseType)}, ${t('Request number')}: ${res.data.id}`); setForm({ name:'', national_id:'', activity:'', location:''}); fetchLicenses(); setActiveView('list'); } else { setMsg(t('Request error') + ': ' + (res.data.error || 'Unknown error')); } } catch (err) { setMsg(t('Request error')); if (err.response && (err.response.status === 401 || err.response.status === 403)) { onLogout(); } } };
   
-  const updateRequestStatus = async (licenseId, newStatus, currentComments) => { const commentInput = document.getElementById(`comment-${licenseId}`); const newComments = commentInput ? commentInput.value : currentComments; try { const response = await axios.patch(`http://localhost:4000/api/licenses/${licenseId}/status`, { status: newStatus, comments: newComments }, { headers: { Authorization: `Bearer ${token}` } }); if (response.data.success) { setLicenses(prevLicenses => prevLicenses.map(lic => lic.id === licenseId ? { ...lic, status: newStatus, comments: newComments } : lic)); } else { setError(t('Failed to update status:') + ' ' + response.data.message); } } catch (err) { setError(t('An error occurred')); if (err.response && (err.response.status === 401 || err.response.status === 403)) { onLogout(); } } };
-  const handlePayment = async (licenseId) => { setMsg(t('Processing payment...')); setError(''); try { const response = await axios.post(`http://localhost:4000/api/licenses/${licenseId}/pay`, {}, { headers: { Authorization: `Bearer ${token}` } }); if (response.data.success) { setMsg(t('Payment successful! Status updated to Paid.')); setLicenses(prevLicenses => prevLicenses.map(lic => lic.id === licenseId ? { ...lic, status: 'Paid' } : lic )); } else { setError(t('Payment failed:') + ' ' + response.data.message); } } catch (err) { setError(t('An error occurred during payment simulation.')); if (err.response && (err.response.status === 401 || err.response.status === 403)) { onLogout(); } } };
+  // الرابط الجديد
+  const updateRequestStatus = async (licenseId, newStatus, currentComments) => { const commentInput = document.getElementById(`comment-${licenseId}`); const newComments = commentInput ? commentInput.value : currentComments; try { const response = await axios.patch(`https://my-smart-license.onrender.com/api/licenses/${licenseId}/status`, { status: newStatus, comments: newComments }, { headers: { Authorization: `Bearer ${token}` } }); if (response.data.success) { setLicenses(prevLicenses => prevLicenses.map(lic => lic.id === licenseId ? { ...lic, status: newStatus, comments: newComments } : lic)); } else { setError(t('Failed to update status:') + ' ' + response.data.message); } } catch (err) { setError(t('An error occurred')); if (err.response && (err.response.status === 401 || err.response.status === 403)) { onLogout(); } } };
+  
+  //  الرابط الجديد
+  const handlePayment = async (licenseId) => { setMsg(t('Processing payment...')); setError(''); try { const response = await axios.post(`https://my-smart-license.onrender.com/api/licenses/${licenseId}/pay`, {}, { headers: { Authorization: `Bearer ${token}` } }); if (response.data.success) { setMsg(t('Payment successful! Status updated to Paid.')); setLicenses(prevLicenses => prevLicenses.map(lic => lic.id === licenseId ? { ...lic, status: 'Paid' } : lic )); } else { setError(t('Payment failed:') + ' ' + response.data.message); } } catch (err) { setError(t('An error occurred during payment simulation.')); if (err.response && (err.response.status === 401 || err.response.status === 403)) { onLogout(); } } };
+  
   const toggleLanguage = (lang) => { i18n.changeLanguage(lang); };
   
   const confirmLocation = () => {
@@ -296,7 +300,7 @@ export default function Home({ token, onLogout, user }) {
                         <span style={{fontWeight: 'bold', fontSize: '1.2em', letterSpacing: '1px'}}>{t('Smart License')}</span>
                     </div>
                     <div style={styles(isRTL).cardBody}>
-                        {/* النص الكبير للاسم */}
+                        
                         <h2 style={{margin: '40px 0 20px 0', fontSize: '2em', fontWeight: 'bold'}}>
                             {viewingLicense.name}
                         </h2>
@@ -306,12 +310,12 @@ export default function Home({ token, onLogout, user }) {
                             {t('Official Document')}
                         </p>
                         
-                        {/* نص المقهى العتمة فقط كما طلبت */}
+                        {/* نص المقهى العتمة  */}
                         <p style={{marginTop: '20px', fontSize: '1.2em', fontWeight: 'bold', color: GOLD_COLOR}}>
                            (للمقهى العتمة فقط)
                         </p>
                         
-                        {/* تم حذف الباركود نهائياً */}
+                        
                     </div>
                 </div>
                 <button onClick={() => setViewingLicense(null)} style={styles(isRTL).closeButton}>{t('Close')}</button>
@@ -324,7 +328,7 @@ export default function Home({ token, onLogout, user }) {
   );
 }
 
-// ... الستايلات كما هي ...
+//  الستايلات 
 const getStatusStyle = (status) => { 
   let color, bColor; 
   switch(status){ 
@@ -366,7 +370,7 @@ const styles = (isRTL) => ({
     saveButton: { padding: '8px 15px', backgroundColor: '#28a745', color: 'white', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 13 },
     payButton: { marginTop: '10px', padding: '10px 20px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer', fontSize: '14px', fontWeight: 'bold', alignSelf: isRTL ? 'flex-end' : 'flex-start', },
     
-    // ستايلات البطاقة الرقمية
+    // الستايل حق البطاقه الرقميه 
     modalOverlay: { position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,0.7)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, backdropFilter: 'blur(5px)' },
     digitalCard: { background: isRTL ? PRIMARY_COLOR : LIGHT_BACKGROUND, color: isRTL ? LIGHT_BACKGROUND : PRIMARY_COLOR, width: '340px', borderRadius: '20px', padding: '25px', textAlign: 'center', border: `3px solid ${GOLD_COLOR}`, boxShadow: isRTL ? '0 20px 50px rgba(0,0,0,0.5)' : '0 20px 50px rgba(0, 77, 38, 0.3)', position: 'relative', overflow: 'hidden' },
     cardWatermark: { position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '700px', opacity: isRTL ? 0.08 : 0.1, zIndex: 1, pointerEvents: 'none' },
